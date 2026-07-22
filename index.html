@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema Médico Pro - Agendamento e Gestão</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+  <header class="barra-ferramentas">
+    <div class="ferramentas-container">
+      <button id="btn-tema" class="btn-animado" aria-label="Alternar tema">
+        <span id="icone-tema">🌙</span> Modo Escuro
+      </button>
+
+      <div class="leitor-voz-box">
+        <label for="select-voz">🎙️ Voz:</label>
+        <select id="select-voz">
+          <option value="feminino">Feminina</option>
+          <option value="masculino">Masculina</option>
+        </select>
+        <button id="btn-ler-pagina" class="btn-animado">🔊 Ler Tela</button>
+        <button id="btn-parar-voz" class="btn-animado btn-perigo">⏹️ Parar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Agendamento Médico Profissional</h1>
+
+    <form id="form-consulta">
+      <fieldset>
+        <legend>Dados Pessoais do Paciente</legend>
+        
+        <div class="grid-2">
+          <div class="campo">
+            <label for="paciente">Nome Completo:</label>
+            <input type="text" id="paciente" required placeholder="Ex: Maria Silva Santos">
+          </div>
+
+          <div class="campo">
+            <label for="cpf">CPF:</label>
+            <input type="text" id="cpf" required placeholder="000.000.000-00" maxlength="14">
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="campo">
+            <label for="nascimento">Data de Nasc.:</label>
+            <input type="date" id="nascimento" required>
+          </div>
+
+          <div class="campo">
+            <label for="telefone">Telefone / WhatsApp:</label>
+            <input type="tel" id="telefone" required placeholder="(11) 99999-9999">
+          </div>
+
+          <div class="campo">
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" required placeholder="paciente@email.com">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Detalhes da Consulta</legend>
+        
+        <div class="grid-3">
+          <div class="campo">
+            <label for="convenio">Atendimento:</label>
+            <select id="convenio" required>
+              <option value="">Selecione...</option>
+              <option value="SUS">SUS</option>
+              <option value="Particular">Particular</option>
+              <option value="Plano de Saúde">Plano de Saúde</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="especialidade">Especialidade:</label>
+            <select id="especialidade" required>
+              <option value="">Selecione...</option>
+              <option value="Cardiologia">Cardiologia</option>
+              <option value="Dermatologia">Dermatologia</option>
+              <option value="Pediatria">Pediatria</option>
+              <option value="Ortopedia">Ortopedia</option>
+              <option value="Clínica Geral">Clínica Geral</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="medico">Médico(a):</label>
+            <input type="text" id="medico" required placeholder="Ex: Dra. Ana Costa">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="campo">
+            <label for="data">Data da Consulta:</label>
+            <input type="date" id="data" required>
+          </div>
+
+          <div class="campo">
+            <label for="hora">Horário:</label>
+            <input type="time" id="hora" required>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="observacoes">Observações / Sintomas:</label>
+          <textarea id="observacoes" rows="3" placeholder="Informações relevantes para o médico..."></textarea>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="btn-sucesso btn-animado"> Confirmar Agendamento</button>
+    </form>
+
+    <hr>
+
+    <div class="cabecalho-lista">
+      <h2>Consultas Agendadas</h2>
+      <button id="btn-relatorio-geral" class="btn-info btn-animado">📊 Gerar Relatório Geral</button>
+    </div>
+
+    <section id="lista-consultas" class="grid-consultas"></section>
+  </main>
+
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vlibras-plugin-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
